@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فروشگاه آنلاین مدرن</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<!-- Navbar -->
+<header class="navbar">
+  <div class="container nav-container">
+    <div class="logo">🛍️ <span>شاپ‌پرو</span></div>
+    <nav class="nav-links">
+      <a href="#home">خانه</a>
+      <a href="#products">محصولات</a>
+      <a href="#features">ویژگی‌ها</a>
+      <a href="#contact">تماس</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn-cart" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="btn-search"><i class="fas fa-search"></i></button>
+    </div>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <h1>خرید آنلاین هوشمند</h1>
+    <p>بهترین محصولات با مناسب‌ترین قیمت، ارسال سریع به سراسر کشور</p>
+    <div class="hero-buttons">
+      <a href="#products" class="btn btn-primary">مشاهده محصولات</a>
+      <a href="#features" class="btn btn-outline">بیشتر بدانید</a>
+    </div>
+  </div>
+  <div class="hero-image">🛒</div>
+</section>
+
+<!-- Features -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="feature-cards">
+      <div class="feature-card">
+        <i class="fas fa-truck"></i>
+        <h3>ارسال رایگان</h3>
+        <p>ارسال رایگان برای سفارش‌های بالای ۵۰۰ هزار تومان</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-shield-alt"></i>
+        <h3>ضمانت بازگشت</h3>
+        <p>۷ روز ضمانت بازگشت کالا بدون قید و شرط</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-headset"></i>
+        <h3>پشتیبانی ۲۴/۷</h3>
+        <p>تیم پشتیبانی ما همیشه آماده کمک به شماست</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-lock"></i>
+        <h3>پرداخت امن</h3>
+        <p>درگاه پرداخت امن و رمزگذاری‌شده</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Products -->
+<section class="products-section" id="products">
+  <div class="container">
+    <div class="section-header">
+      <h2>محصولات ویژه</h2>
+      <p>جدیدترین و پرفروش‌ترین محصولات ما</p>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">همه</button>
+      <button class="filter-btn" onclick="filterProducts('electronics', this)">الکترونیک</button>
+      <button class="filter-btn" onclick="filterProducts('clothing', this)">پوشاک</button>
+      <button class="filter-btn" onclick="filterProducts('home', this)">خانه</button>
+    </div>
+    <div class="products-grid" id="productsGrid">
+      <!-- JS will render here -->
+    </div>
+  </div>
+</section>
+
+<!-- Cart Sidebar -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-cart"></i> سبد خرید</h3>
+    <button onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total">جمع کل: <strong id="cartTotal">۰</strong> تومان</div>
+    <button class="btn btn-primary full-width">پرداخت</button>
+  </div>
+</div>
+
+<!-- Contact -->
+<section class="contact-section" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <h2>تماس با ما</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item"><i class="fas fa-phone"></i> ۰۲۱-۱۲۳۴۵۶۷۸</div>
+        <div class="contact-item"><i class="fas fa-envelope"></i> info@shoppro.ir</div>
+        <div class="contact-item"><i class="fas fa-map-marker-alt"></i> تهران، خیابان ولیعصر</div>
+      </div>
+      <form class="contact-form" onsubmit="submitForm(event)">
+        <input type="text" placeholder="نام و نام خانوادگی" required />
+        <input type="email" placeholder="ایمیل" required />
+        <textarea placeholder="پیام شما..." rows="4" required></textarea>
+        <button type="submit" class="btn btn-primary">ارسال پیام</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>🛍️ شاپ‌پرو</h4>
+        <p>فروشگاه آنلاین مدرن با بهترین محصولات و خدمات</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-telegram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>دسترسی سریع</h4>
+        <ul>
+          <li><a href="#home">خانه</a></li>
+          <li><a href="#products">محصولات</a></li>
+          <li><a href="#contact">تماس</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>خدمات مشتریان</h4>
+        <ul>
+          <li><a href="#">راهنمای خرید</a></li>
+          <li><a href="#">پیگیری سفارش</a></li>
+          <li><a href="#">بازگشت کالا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© ۱۴۰۵ شاپ‌پرو — تمام حقوق محفوظ است</p>
+    </div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
